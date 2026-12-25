@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>고등계열 성향검사 수업</title>
+<meta name="claude:search" content="고등학생 진로 수업용 앱. 7대 계열을 벌집 지도에서 살펴보고, 학과 퀴즈와 맛보기 체크를 한 뒤 검사 결과와 1~3차시 활동지, 나의 목표 손을 적는다. 진로 활동지, 계열 탐색 워크북.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0c1526);--ink:light-dark(#14213a,#eaf0fa);--mute:light-dark(#53607a,#a9b6cd);
+--navy:light-dark(#0a2a5e,#071a3b);--line:light-dark(#ccd5e4,#2c3b57);--soft:light-dark(#eef6ea,#13233a);
+--green:light-dark(#2f7a1c,#8fd672);--go:#2f7a1c;--red:light-dark(#c2261d,#ff9a90);--field:light-dark(#fff,#101d33)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans KR","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,h3{font-family:"Do Hyeon","Malgun Gothic",sans-serif;font-weight:400;line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(30px,4.4vw,42px)}h3{font-size:24px}
+p{margin:0;max-width:62ch}a{color:inherit}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #f2a900;outline-offset:2px}
+[hidden]{display:none!important}
+nav{position:sticky;top:0;z-index:5;background:var(--navy);display:flex;gap:4px;overflow-x:auto;padding:8px max(4vw,16px);scrollbar-width:none}
+nav a{flex:none;color:#dbe6fa;text-decoration:none;padding:10px 14px;border-radius:999px;min-height:44px;display:flex;align-items:center;gap:6px}
+nav a[aria-current]{background:#fff;color:#0a2a5e;font-weight:700}
+nav a.done::after{content:"";width:8px;height:8px;border-radius:50%;background:#8fd672}
+nav a[aria-current].done::after{background:#2f7a1c}
+.band{padding:clamp(24px,4vw,52px) max(4vw,16px)}
+.in{max-width:1120px;margin:auto}
+.deep{background:var(--navy);color:#fff}
+.map{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.comb{width:100%;max-width:560px;display:block;margin:auto}
+.comb g{cursor:pointer}.comb text{font-family:"Do Hyeon","Malgun Gothic",sans-serif;font-size:27px;text-anchor:middle;fill:#14213a;pointer-events:none}
+.comb polygon{stroke:transparent;stroke-width:7;stroke-linejoin:round}
+.comb g[aria-pressed=true] polygon{stroke:#fff}
+.comb g:focus-visible{outline:0}.comb g:focus-visible polygon{stroke:#f2a900}
+.info{display:grid;gap:16px}.info b{color:#ffe08a;font-weight:700}
+.tags{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0;list-style:none}
+.tags li{background:#ffffff1f;border-radius:8px;padding:6px 12px}
+.btn{min-height:48px;border:0;border-radius:12px;padding:10px 20px;background:var(--go);color:#fff;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.btn.w{background:#fff;color:#0a2a5e}.btn.o{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.stack{display:grid;gap:20px}.lead{color:var(--mute)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 32px}
+label,.q{display:grid;gap:8px;font-weight:600}
+input,textarea,select{width:100%;border:1.5px solid var(--line);background:var(--field);border-radius:10px;padding:11px 13px;font-weight:400;min-height:48px}
+textarea{min-height:96px;resize:vertical;line-height:1.55}
+.opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.opts button,.pick button{min-height:48px;border:1.5px solid var(--line);background:var(--field);border-radius:10px;padding:6px}
+.opts button[aria-pressed=true]{background:var(--go);border-color:var(--go);color:#fff;font-weight:700}
+.items{display:grid;gap:22px}
+.bars{display:grid;gap:12px}.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3em;gap:12px;align-items:center}
+.bar i{display:block;height:26px;border-radius:6px;background:var(--line);overflow:hidden}.bar i s{display:block;height:100%;border-radius:6px}
+.bar.top span{font-weight:700}
+.pick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.pick button.ok{background:#2f7a1c;color:#fff;border-color:#2f7a1c}.pick button.no{background:#c2261d;color:#fff;border-color:#c2261d}
+.big{font:400 clamp(38px,7vw,64px)/1.1 "Do Hyeon","Malgun Gothic",sans-serif}
+ol.steps{margin:0;padding:0;list-style:none;display:grid;gap:14px;counter-reset:s}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;align-items:start}
+ol.steps li::before{content:counter(s);width:40px;height:40px;border-radius:50%;background:var(--go);color:#fff;display:grid;place-items:center;font-weight:700}
+ol.steps li>div{padding-top:7px}
+.note{background:var(--soft);border-radius:12px;padding:14px 18px}
+.hand{width:100%;max-width:480px;margin:auto;display:block}
+.hand .f{fill:var(--field);stroke:var(--ink);stroke-width:3}
+.hand div{height:100%;display:flex;align-items:center;justify-content:center;text-align:center;font-size:16px;line-height:1.25;color:var(--ink);word-break:break-all;overflow:hidden}
+.sum{display:grid;gap:22px}.sum dl{margin:0;display:grid;gap:10px}.sum dt{font-weight:600}.sum dd{margin:2px 0 0;white-space:pre-wrap;color:var(--mute)}
+.ask{border:2px solid var(--red);border-radius:12px;padding:16px;display:grid;gap:12px}
+#msg{min-height:1.6em;font-weight:600;color:var(--green)}
+.hand div[data-g=g0]{font-size:21px}
+@media(max-width:760px){.map,.two{grid-template-columns:minmax(0,1fr)}.comb{max-width:380px}.opts,.pick{grid-template-columns:repeat(2,minmax(0,1fr))}.bar{grid-template-columns:6em minmax(0,1fr) 2.4em;gap:8px}}
+@media print{nav,.noprint,.btn{display:none!important}body{background:#fff;color:#000}.sum dd{color:#000}}
+</style>
+</head>
+<body>
+<nav id="nav" aria-label="수업 순서"></nav>
+<main id="main"></main>
+<script>
+{
+const $=(q,r=document)=>r.querySelector(q), esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const KEY='mybest1-class';
+let S={};try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const framed=(()=>{try{return self!==top}catch(e){return true}})();
+
+// 7대 계열: 설명과 학과는 마베1 표준교안 내용
+const F=[
+ {id:'hum',n:'인문',c:'#f59bbd',d:'인간의 사상과 문화를 대상으로 하는 학문으로 <b>모든 학문의 가장 기초</b>가 됩니다. 분석적이며 비판적인 사고를 기를 수 있습니다.',m:['국어국문학과','외국어문학과','철학과','국제지역학부','역사학과','심리학과','문예창작']},
+ {id:'soc',n:'사회',c:'#f7b26b',d:'인간과 인간 사이의 관계에서 일어나는 <b>사회적 현상을 과학적이고 체계적으로 탐구</b>하는 학문입니다.',m:['경영경제','광고학','경찰행정','사회복지','법학회계','정치경제','군사학']},
+ {id:'art',n:'예체능',c:'#7fc0f2',d:'디자인, 미술 및 조형, 연극, 음악, 체육, 무용 등 우리 생활을 조금 더 풍요롭게 해 주는 학문입니다. <b>이론과목과 실기과목을 병행</b>해서 배웁니다.',m:['경호학과','디자인과','애니메이션','사진학과','미술음악','체육무용']},
+ {id:'edu',n:'교육',c:'#ffd75e',d:'<b>가르치는 대상</b>에 따라 유아, 초등, 특수, 중등 교육으로, <b>가르치는 교과</b>에 따라 인문사회, 자연공학, 예체능계열 교육으로 구분됩니다.',m:['교육학과','초등교육과','유아교육과','특수교육과','국어교육과','영어교육과','수학교육과']},
+ {id:'nat',n:'자연',c:'#c5aef5',d:'인간을 둘러싸고 있는 <b>자연현상의 기본원리를 연구</b>하는 학문입니다. 작은 생물체부터 우주처럼 광대한 범위까지 다룹니다.',m:['농산업학','동물자원','물리학','수학','통계학']},
+ {id:'eng',n:'공학',c:'#ff9c8f',d:'자연과학을 통해 이해하게 된 <b>자연원리를 인간이 응용</b>하는 학문입니다. 삶의 질을 높이기 위해 기술적인 문제들의 해결책을 제시합니다.',m:['건축공학','기계공학','전자공학','환경공학','반도체공학']},
+ {id:'med',n:'의생명',c:'#93dd8b',d:'예방과 치료 방법을 연구하는 <b>의학 분야</b>와, 의약품에 관한 기초 및 응용과학을 다루는 <b>약학 분야</b>로 구분됩니다.',m:['간호학과','약학과','한의학과','의예과','치의학과']}];
+const by=Object.fromEntries(F.map(f=>[f.id,f]));
+const L='https://m.site.naver.com/';
+
+// 맛보기 문항: 정식 49문항 검사와 별개로 새로 쓴 문장
+const T=[['hum','책이나 영화 속 인물이 왜 그랬을지 생각한다'],['eng','고장 난 물건을 분해하거나 고쳐 본다'],['art','그림, 사진, 영상으로 생각을 표현한다'],['soc','뉴스를 보고 내 의견을 말한다'],['med','몸이 아픈 원인과 예방법을 찾아본다'],['edu','친구가 모르는 것을 쉽게 설명해 준다'],['nat','식물이나 동물의 변화를 관찰해 기록한다'],
+['nat','수학 문제의 다른 풀이를 찾아본다'],['edu','동생이나 후배를 챙기며 알려 준다'],['soc','모둠의 돈이나 일정을 계획한다'],['art','악기, 노래, 춤을 연습한다'],['hum','낱말이나 외국어 표현의 뜻을 깊이 알아본다'],['med','다친 사람을 어떻게 도울지 생각한다'],['eng','앱이나 프로그램을 만들어 본다'],
+['soc','다툼이 생기면 규칙을 세워 풀어 본다'],['med','식품이나 약의 성분표를 읽어 본다'],['hum','역사나 철학 이야기로 토론한다'],['nat','실험 결과가 왜 그렇게 나왔는지 따져 본다'],['eng','불편한 점을 해결할 장치를 설계한다'],['edu','수업을 더 재미있게 할 방법을 생각한다'],['art','운동을 하며 몸을 단련한다']];
+const A=['아주 좋음','약간 좋음','약간 싫음','아주 싫음'];
+
+const W1=[['w1q0','0. 검사를 통해 나의 계열적 성향을 분석해 보았나요? 검사 결과로 나온 계열을 적어보세요.'],['w1q1','1. 계열의 의미를 간단하게 적어보세요.'],['w1q2','2. 해설지의 흥미와 자신감 항목 중에서 자신에게 해당하는 계열의 흥미와 자신감을 3개 이상 작성해보세요.'],['w1q3','3. 자신의 계열 해설지에서 본인의 관심분야에 대한 간단한 설명을 적어봅시다.']];
+const W2=['1. 찾아본 전문직업은 무엇인가요?','2. 직업의 특징은 어떤가요?','3. 관련학과와 유사직업은 어떤 것이 있는지요?','4. 직업에 필요한 적성은?','5. 어떻게 직업을 갖게 되나요?','6. 어떤 자격증이 도움이 되나요?','7. 평균 임금은 어떻게 되나요? (미래직업: 어디에서 일할 수 있나요?)','8. 미래 전망은?','9. 어떤 과목을 선택할까요?','10. 직업 관련 추천도서는 어떤 것이 있나요?','11. 직업 관련 추천 영상 제목을 적어보세요.'].map((q,i)=>['w2q'+(i+1),q]);
+const W3=['1. 찾아본 학과는 무슨 학과인가요?','2. 학과설명을 적어보세요.','3. 관련 학과를 적어보세요.','4. 어떤 학생에게 어울리는 학과인가요?','5. 어떤 적성이 필요한가요?','6. 진출 직업 및 분야는 어떻게 되나요?','7. 권장도서는 어떻게 되나요?','8. 어떤 비교과활동이 진학에 유리한가요?','9. 어떤 과목을 선택해야 하나요?'].map((q,i)=>['w3q'+(i+1),q]);
+const JM=[1,2,3].flatMap(i=>[['w1j'+i,'관심 직업 '+i],['w1m'+i,'관심 학과 '+i]]);
+const H=[['g0','손등: 내 이름과 인생 목표'],['g1','새끼손가락'],['g2','약손가락'],['g3','가운뎃손가락'],['g4','집게손가락'],['g5','엄지손가락']];
+const W7=['w1q7','7. 이번 활동을 하면서 배우고 느끼고 실천할 점을 간단하게 적어 봅시다.'];
+const R=[['r1','이번 캠프를 통해 무엇을 배웠나요?'],['r2','가장 인상 깊었던 내용은 무엇인가요?'],['r3','앞으로 어떻게 적용할 건가요?'],['r4','미래에 더 발전시켜 가고 싶은 내용은 무엇인가요?']];
+
+const ta=([id,q])=>`<label for="${id}">${esc(q)}<textarea id="${id}" data-k="${id}">${esc(S[id])}</textarea></label>`;
+const inp=([id,q],x='')=>`<label for="${id}">${esc(q)}<input id="${id}" data-k="${id}" value="${esc(S[id])}" ${x}></label>`;
+const head=(t,p='')=>`<div class="stack" style="gap:10px"><h2>${t}</h2>${p?`<p class="lead">${p}</p>`:''}</div>`;
+const page=h=>`<section class="band"><div class="in stack" style="gap:28px">${h}</div></section>`;
+const go=(id,t)=>`<div class="row"><a class="btn" href="#${id}">${t}</a></div>`;
+const link=(u,t)=>`<a class="btn o" href="${L+u}" target="_blank" rel="noopener">${t}</a>`;
+
+const V={
+map:{t:'계열 지도',done:()=>S.like?.length,h(){const f=by[S.sel]||by.art,on=(S.like||[]).includes(f.id);
+ const P=[[150,92],[310,92],[70,232],[230,232],[390,232],[150,372],[310,372]];
+ return `<section class="band deep"><div class="in map">
+ <svg class="comb" viewBox="-16 -2 492 468" role="group" aria-label="7대 계열 지도">${F.map((k,i)=>{const [x,y]=P[i];return `<g role="button" tabindex="0" data-f="${k.id}" aria-pressed="${k===f}" aria-label="${k.n}계열"><polygon fill="${k.c}" points="${[[0,-87],[75,-43],[75,43],[0,87],[-75,43],[-75,-43]].map(([a,b])=>(x+a)+','+(y+b)).join(' ')}"/><text x="${x}" y="${y-3}">${k.n}</text><text x="${x}" y="${y+27}">계열</text>${(S.like||[]).includes(k.id)?`<circle cx="${x}" cy="${y-52}" r="9" fill="#14213a"/>`:''}</g>`}).join('')}</svg>
+ <div class="info"><h1>${f.n}계열</h1><p>${f.d}</p><ul class="tags" aria-label="대표 학과">${f.m.map(m=>`<li>${m}</li>`).join('')}</ul>
+ <div class="row"><button class="btn w" data-like="${f.id}">${on?'관심 표시 지우기':'관심 있어요'}</button><a class="btn o" href="#quiz">학과 퀴즈 풀기</a></div>
+ <p>관심 계열: ${(S.like||[]).map(i=>by[i].n).join(', ')||'아직 없음'}</p></div></div></section>`}},
+quiz:{t:'학과 퀴즈',done:()=>S.best!=null,h(){const q=Q;
+ if(!q)return page(head('어느 계열의 학과일까요?','학과 이름을 보고 계열을 고릅니다. 모두 10문제입니다.')+(S.best!=null?`<p>최고 기록 <strong>${S.best} / 10</strong></p>`:'')+`<div class="row"><button class="btn" data-quiz="start">시작하기</button></div>`);
+ if(q.i>=10)return page(head(`${q.ok}문제를 맞혔습니다`,q.miss.length?'다시 볼 학과입니다.':'모든 학과를 정확히 알고 있습니다.')+(q.miss.length?`<ul>${q.miss.map(([m,f])=>`<li>${m}: ${by[f].n}계열</li>`).join('')}</ul>`:'')+`<div class="row"><button class="btn" data-quiz="start">다시 풀기</button><a class="btn o" href="#taste">맛보기 체크로 가기</a></div>`);
+ const [m,a]=q.l[q.i];return page(`<p class="lead">${q.i+1} / 10</p><div class="big">${m}</div><div class="pick">${F.map(f=>`<button data-ans="${f.id}" ${q.a?'disabled':''} class="${q.a?(f.id===a?'ok':f.id===q.a?'no':''):''}">${f.n}계열</button>`).join('')}</div><div aria-live="polite">${q.a?`<div class="stack"><p><strong>${q.a===a?'정답입니다.':`정답은 ${by[a].n}계열입니다.`}</strong></p><div class="row"><button class="btn" data-quiz="next">${q.i<9?'다음 문제':'결과 보기'}</button></div></div>`:''}</div>`)}},
+taste:{t:'맛보기 체크',done:()=>T.every((_,i)=>S['t'+i]!=null),h(){const n=T.filter((_,i)=>S['t'+i]!=null).length,all=n===T.length;let r='';
+ if(all){const sc=F.map(f=>[f,T.reduce((s,[k],i)=>s+(k===f.id?3-S['t'+i]:0),0)]).sort((a,b)=>b[1]-a[1]),mx=sc[0][1];
+  r=`<div class="stack"><h3>지금 내 마음이 가는 순서</h3><div class="bars">${sc.map(([f,v])=>`<div class="bar ${v===mx?'top':''}"><span>${f.n}계열</span><i><s style="width:${v/9*100}%;background:${f.c}"></s></i><span>${v}점</span></div>`).join('')}</div><p>점수가 같거나 비슷하면 모두 살펴보세요. 정확한 결과는 My Best 검사에서 확인합니다.</p>${go('test','My Best 검사하러 가기')}</div>`}
+ return page(head('21문항 맛보기 체크','검사 전에 가볍게 해 보는 연습입니다. 정식 My Best 검사가 아니며, 잘하는지보다 좋아하는지로 고르세요.')+`<div id="tres">${r}</div><p><strong id="tn">${n}</strong> / 21 답함</p><div class="items">${T.map(([,q],i)=>`<div class="q" role="group" aria-label="${q}"><span>${i+1}. ${q}</span><div class="opts">${A.map((a,j)=>`<button data-t="${i}" data-v="${j}" aria-pressed="${S['t'+i]===j}">${a}</button>`).join('')}</div></div>`).join('')}</div>${all?'<div class="row"><a class="btn" href="#taste" data-top>결과 보기</a></div>':''}`)}},
+test:{t:'My Best 검사',done:()=>S.rank1,h(){const m=S.dev==='tab';
+ const st=m?['네이버에서 <strong>가르치는 사람들</strong>을 검색해 홈페이지를 엽니다.','화면 위쪽의 <strong>로그인</strong>을 누릅니다.','<strong>단체아이디</strong>를 고르고 선생님이 알려 준 아이디와 비밀번호를 넣습니다.']:['네이버에서 <strong>가르치는 사람들</strong>을 검색해 홈페이지를 엽니다.','<strong>MY BEST 진단 받기</strong>를 누릅니다.','오른쪽 위 메뉴를 열고 <strong>로그인</strong>을 누릅니다.','<strong>단체아이디</strong>를 고르고 선생님이 알려 준 아이디와 비밀번호를 넣습니다.'];
+ st.push('슬기로운 고등학교 생활에서 <strong>고등계열 성향검사</strong>를 누르고 검사를 시작합니다.','이름과 우리 학교, 학년을 넣고 <strong>검사를 통해 계열적 성향을 분석하고 싶나요?</strong>를 고릅니다.','49개 문항에 모두 답하고 <strong>검사 완료 및 제출</strong>을 누릅니다.','결과가 나오면 <strong>검사결과 해설보기</strong>를 열어 읽습니다.');
+ const sel=(id,t)=>`<label for="${id}">${t}<select id="${id}" data-k="${id}"><option value="">고르기</option>${F.map(f=>`<option ${S[id]===f.n+'계열'?'selected':''}>${f.n}계열</option>`).join('')}</select></label>`;
+ return page(head('My Best 고등계열 성향검사','쓰는 기기를 고르면 순서가 나옵니다.')+`<div class="row"><button class="btn ${m?'o':''}" data-dev="ph" aria-pressed="${!m}">휴대폰</button><button class="btn ${m?'':'o'}" data-dev="tab" aria-pressed="${m}">태블릿</button><a class="btn o" href="https://search.naver.com/search.naver?query=%EA%B0%80%EB%A5%B4%EC%B9%98%EB%8A%94%20%EC%82%AC%EB%9E%8C%EB%93%A4" target="_blank" rel="noopener">네이버에서 검색</a></div><ol class="steps">${st.map(s=>`<li><div>${s}</div></li>`).join('')}</ol><h3>내 검사 결과</h3><div class="two">${sel('rank1','1순위 계열')}${inp(['score1','1순위 점수'],'inputmode="numeric" maxlength="3"')}${sel('rank2','2순위 계열')}${inp(['score2','2순위 점수'],'inputmode="numeric" maxlength="3"')}</div>${go('w1','1차시 활동지 쓰기')}`)}},
+w1:{t:'1차시 활동지',done:()=>W1.every(([k])=>S[k]),h(){
+ if(!S.w1q0&&S.rank1){S.w1q0='1순위 '+S.rank1+(S.score1?` (${S.score1}점)`:'')+(S.rank2?', 2순위 '+S.rank2+(S.score2?` (${S.score2}점)`:''):'');save()}
+ return page(head('고등계열 성향검사 1차시','검사 결과와 해설지를 읽으며 적습니다.')+`<div class="row">${link('1kaq7','1차시 영상 보기')}</div><div class="items">${W1.map(ta).join('')}<div class="q"><span>4. 해설지에서 제시한 직업과 학과 중에서 관심이 생긴 직업과 학과를 3개씩 찾아서 적어 봅시다.</span><div class="two">${JM.map(x=>inp(x)).join('')}</div></div></div>${go('hand','나의 목표 손 만들기')}`)}},
+hand:{t:'나의 목표 손',done:()=>S.g0,h(){return page(head('나의 목표','손등에는 이름과 인생 목표를, 손가락에는 그것을 이루기 위한 세부 목표를 적습니다.')+`<div class="map"><div id="hd">${hand()}</div><div class="stack" style="gap:14px">${H.map((x,i)=>inp(x,`maxlength="${i?22:40}"`)).join('')}</div></div>${ta(W7)}${go('w2','직업 찾기로 가기')}`)}},
+w2:{t:'2차시 직업',done:()=>W2.every(([k])=>S[k]),h(){return page(head('전문(미래) 직업 찾기 2차시','커리어넷의 직업정보에서 직업백과를 열어 찾습니다.')+`<div class="row">${link('18Qri','커리어넷 직업 찾기')}${link('1kaJa','직업 찾기 안내 영상')}${link('1kawn','직업 소개 영상')}</div><div class="two">${W2.map(ta).join('')}</div>${go('w3','학과 찾기로 가기')}`)}},
+w3:{t:'3차시 학과',done:()=>W3.every(([k])=>S[k]),h(){return page(head('학과 찾기 3차시','커리어넷의 학과정보에서 대학교 학과정보를 열어 찾습니다.')+`<div class="row">${link('18QrM','커리어넷 학과 찾기')}${link('1kaKH','학과 찾기 안내 영상')}${link('1kawv','학과 소개 영상')}</div><div class="two">${W3.map(ta).join('')}</div>${go('end','후기 쓰고 마무리하기')}`)}},
+end:{t:'후기와 내 기록',done:()=>R.every(([k])=>S[k]),h(){return page(`<div class="stack noprint" style="gap:28px">${head('캠프 후기 준비','후기 7번 항목은 학생부 작성에 참고될 수 있습니다. 여기에 먼저 적고, 복사해서 설문에 붙여 넣으세요.')}<div class="two">${R.map(ta).join('')}</div><div class="row"><button class="btn" data-copy="r">후기 글 복사하기</button>${link('2eXLp','캠프 후기 설문 열기')}</div></div>
+ <div class="stack">${head('내 기록')}<div class="two noprint">${inp(['cls','학년, 반, 번호'])}${inp(['name','이름'])}</div><div id="sum" class="sum">${sum()}</div><div class="row"><button class="btn" data-copy="all">전체 기록 복사하기</button>${framed?'':'<button class="btn o" id="pr">인쇄 또는 PDF 저장</button>'}<button class="btn o" id="rs">모두 지우고 새로 시작</button></div><p id="msg" role="status"></p><div id="ask" class="ask noprint" hidden><p><strong>이 기기에 적은 내용을 모두 지울까요?</strong> 지우면 되돌릴 수 없습니다.</p><div class="row"><button class="btn" id="yes" style="background:#c2261d">모두 지우기</button><button class="btn o" id="no">취소</button></div></div><p class="note noprint">적은 내용은 이 기기의 브라우저에만 저장되고 선생님이나 다른 사람에게 보내지지 않습니다. 함께 쓰는 태블릿이면 복사하거나 인쇄한 뒤 꼭 지우세요.</p></div>`)}}
+};
+function hand(){const fg=[[1,38,150,66,190,-14],[2,112,70,66,250,-4],[3,186,36,66,270,0],[4,260,72,66,250,4]];
+ const t=(k,x,y,w,h)=>`<foreignObject x="${x}" y="${y}" width="${w}" height="${h}"><div xmlns="http://www.w3.org/1999/xhtml" data-g="g${k}">${esc(S['g'+k])}</div></foreignObject>`;
+ return `<svg class="hand" viewBox="-4 24 526 524" role="img" aria-label="나의 목표 손 그림"><g transform="rotate(42 372 380)"><rect class="f" x="338" y="210" width="70" height="210" rx="35"/>${t(5,344,226,58,130)}</g>${fg.map(([k,x,y,w,h,r])=>`<g transform="rotate(${r} ${x+w/2} ${y+h})"><rect class="f" x="${x}" y="${y}" width="${w}" height="${h}" rx="33"/>${t(k,x+5,y+18,w-10,150)}</g>`).join('')}<path class="f" d="M50 300 Q190 268 336 300 Q360 400 330 470 Q300 540 200 540 Q100 540 72 460 Q46 390 50 300Z"/>${t(0,90,330,220,170)}</svg>`}
+const G=()=>[['검사 결과',[['rank1','1순위'],['score1','1순위 점수'],['rank2','2순위'],['score2','2순위 점수']]],['1차시 고등계열 성향검사',[...W1,...JM]],['나의 목표',[...H,W7]],['2차시 직업 찾기',W2],['3차시 학과 찾기',W3],['캠프 후기',R]].map(([t,l])=>[t,l.filter(([k])=>String(S[k]??'').trim())]).filter(([,l])=>l.length);
+const who=()=>[S.cls,S.name].filter(Boolean).join(' ');
+function sum(){const g=G();return (who()?`<p><strong>${esc(who())}</strong></p>`:'')+(g.length?g.map(([t,l])=>`<div class="stack" style="gap:10px"><h3>${t}</h3><dl>${l.map(([k,q])=>`<div><dt>${esc(q)}</dt><dd>${esc(S[k])}</dd></div>`).join('')}</dl></div>`).join(''):'<p class="lead">아직 적은 내용이 없습니다. 활동지를 쓰면 여기에 모입니다.</p>')}
+const txt=k=>k==='r'?R.map(([i])=>(S[i]||'').trim()).filter(Boolean).join(' '):[who(),...G().map(([t,l])=>`[${t}]\n`+l.map(([i,q])=>`${q}\n${S[i]}`).join('\n\n'))].filter(Boolean).join('\n\n');
+
+let Q=null,cur='';
+const main=$('#main'),nav=$('#nav');
+function drawNav(){nav.innerHTML=Object.entries(V).map(([k,v])=>`<a href="#${k}" class="${v.done()?'done':''}" ${k===cur?'aria-current="page"':''}>${v.t}</a>`).join('')}
+function draw(){main.innerHTML=V[cur].h();const x=nav.scrollLeft;drawNav();nav.scrollLeft=x}
+function route(){const k=location.hash.slice(1);cur=V[k]?k:'map';draw();const a=$('[aria-current]',nav);nav.scrollLeft=a.offsetLeft-nav.clientWidth/2+a.offsetWidth/2;scrollTo(0,0)}
+const pickF=id=>{S.sel=id;save();draw();$(`[data-f=${id}]`).focus({preventScroll:true})};
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+main.addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;S[k]=e.target.value;save();drawNavKeep();
+ const g=$(`[data-g="${k}"]`);if(g)g.textContent=S[k];if(cur==='end')$('#sum').innerHTML=sum()});
+function drawNavKeep(){const x=nav.scrollLeft;drawNav();nav.scrollLeft=x}
+main.addEventListener('keydown',e=>{const g=e.target.closest('[data-f]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pickF(g.dataset.f)}});
+main.addEventListener('click',async e=>{const f=e.target.closest('[data-f]');if(f)return pickF(f.dataset.f);
+ const b=e.target.closest('button,[data-top]');if(!b)return;const d=b.dataset;
+ if('top' in d){e.preventDefault();scrollTo(0,0)}
+ else if(d.like){const s=new Set(S.like||[]);s.has(d.like)?s.delete(d.like):s.add(d.like);S.like=[...s];save();draw()}
+ else if(d.dev){S.dev=d.dev;save();draw()}
+ else if(d.quiz==='start'){Q={i:0,ok:0,miss:[],a:'',l:shuf(F.flatMap(f=>f.m.map(m=>[m,f.id]))).slice(0,10)};draw()}
+ else if(d.quiz==='next'){Q.i++;Q.a='';if(Q.i>=10){S.best=Math.max(S.best||0,Q.ok);save()}draw()}
+ else if(d.ans){if(Q.a)return;Q.a=d.ans;d.ans===Q.l[Q.i][1]?Q.ok++:Q.miss.push(Q.l[Q.i]);draw()}
+ else if(d.t){const was=V.taste.done();S['t'+d.t]=+d.v;save();
+  if(V.taste.done()){const y=scrollY;draw();if(!was)scrollTo(0,0);else scrollTo(0,y)}
+  else{b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#tn').textContent=T.filter((_,i)=>S['t'+i]!=null).length}}
+ else if(d.copy){const t=txt(d.copy),m=$('#msg');if(!t){m.textContent='복사할 내용이 아직 없습니다.';return}try{await navigator.clipboard.writeText(t);m.textContent='복사했습니다. 붙여 넣을 곳에 붙여 넣으세요.'}catch(x){m.textContent='복사하지 못했습니다. 위 기록을 길게 눌러 직접 복사하세요.'}}
+ else if(b.id==='pr')print();
+ else if(b.id==='rs'){$('#ask').hidden=false;$('#no').focus()}
+ else if(b.id==='no')$('#ask').hidden=true;
+ else if(b.id==='yes'){S={};Q=null;save();location.hash='map';route()}
+});
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
